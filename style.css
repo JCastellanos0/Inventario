@@ -1,0 +1,1041 @@
+/* RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-image: url('back.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #2c3e50;
+  line-height: 1.6;
+  display: flex; /* NUEVO: Flex para centrado */
+  flex-direction: column;
+  align-items: center; /* NUEVO: Centra horizontalmente */
+  justify-content: center; /* NUEVO: Centra verticalmente */
+}
+
+/* NOTIFICATION STYLES */
+.notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  max-width: 350px;
+}
+
+.notification {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+  transform: translateX(0);
+  transition: all 0.3s ease;
+}
+
+.notification.hide {
+  transform: translateX(120%);
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification-success {
+  background-color: #e6ffe6;
+  border-left: 5px solid #28a745;
+  color: #1a6e2e;
+}
+
+.notification-error {
+  background-color: #ffe6e6;
+  border-left: 5px solid #dc3545;
+  color: #a72828;
+}
+
+.notification-warning {
+  background-color: #fffacd;
+  border-left: 5px solid #ffc107;
+  color: #b08d00;
+}
+
+.notification-info {
+  background-color: #e0f2f7;
+  border-left: 5px solid #17a2b8;
+  color: #107a8b;
+}
+
+.notification-icon {
+  font-size: 20px;
+  margin-right: 10px;
+  line-height: 1;
+}
+
+/* MODAL STYLES */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  padding-top: 60px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  border-radius: 16px;
+  margin: 5% auto; /* Centrado automático */
+  padding: 30px;
+  max-width: 550px;
+  position: relative;
+  animation: slideInTop 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideInTop {
+  from {transform: translateY(-50px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.modal-header h2 {
+  color: #34495e;
+  font-size: 24px;
+}
+
+.close-btn {
+  color: #dc3545; 
+  font-size: 30px;
+  font-weight: bold;
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+    background: transparent; 
+  border: none;            
+  padding: 0;              
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: #c82333; 
+  text-decoration: none;
+  outline: none; 
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* LOGIN CONTAINER - CONSOLIDADO */
+.login-container {
+  padding: 40px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  margin: 20px auto;
+  animation: fadeIn 0.6s ease-out;
+
+  /* Estilos para transparencia y efecto cristalino */
+  background: rgba(255, 255, 255, 0.5); 
+  border-radius: 16px; 
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); 
+  backdrop-filter: blur(15px); 
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+
+  display: flex; /* Convierte el contenedor en un flexbox */
+  flex-direction: column; /* Apila los elementos verticalmente */
+  align-items: center; /* Centra los elementos horizontalmente dentro del contenedor */
+  justify-content: center; /* Centra los elementos verticalmente (si hay espacio) */
+}
+
+.login-container h2 {
+  color: #34495e;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  width: calc(100% - 24px); /* Account for padding */
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.login-container input[type="text"]:focus,
+.login-container input[type="password"]:focus {
+  outline: none;
+  border-color: #2a5298;
+}
+
+/* Efecto al pasar el cursor y enfocar en los campos de entrada del login */
+.login-container .input-group input:hover {
+    border-color: #007bff; 
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.4); 
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  color: white;
+  border: none; 
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  /* ESTOS SON LOS ESTILOS QUE LE DAN EL DEGRADADO Y SOMBRA INICIAL */
+  background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+  box-shadow: 0 4px 15px rgba(58, 123, 213, 0.4);
+  outline: none; 
+  transition: all 0.3s ease; 
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(58, 123, 213, 0.6);
+  background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%); /
+}
+
+.login-btn:focus {
+  outline: none;
+}
+
+/* Cuando el botón es clicado (el efecto de "hundirse") */
+.login-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(58, 123, 213, 0.4); /* Sombra más pequeña al presionar */
+}
+
+/* El efecto de onda al hacer click*/
+.login-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.login-btn:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+.login-logo {
+    width: 20%; /* Ancho del logo */
+    height: auto;
+}
+
+.error-message {
+  color: #e74c3c;
+  margin-top: 15px;
+  font-size: 14px;
+  min-height: 20px; /* To prevent layout shift */
+}
+
+/* PANEL STYLES (Admin & User) */
+.panel {
+  background: rgba(255, 255, 255, 0.7); /* Transparencia */
+  backdrop-filter: blur(8px); /* Efecto cristalino */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15); /* Sombra suave */
+  border-radius: 16px; /* Para que coincida con el login */
+  padding: 30px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.panel-title {
+  color: #34495e;
+  font-size: 28px;
+}
+
+.logout-btn {
+  background-color: #e74c3c;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c0392b;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  background-color: #f7f7f7;
+  color: #555;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 8px 8px 0 0;
+  margin-right: 5px;
+}
+
+.tab-btn:last-child {
+  margin-right: 0;
+}
+
+.tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3); /* Un fondo más transparente al pasar el cursor */
+  color: #34495e; /* Que el color del texto sea visible */
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%); /* Degradado como el botón de login */
+  color: white;
+  border-bottom: none; /* Quitamos el borde inferior, ya no lo necesitamos con el degradado */
+  transform: translateY(0); /* Quitamos el lift, para que no se vea "flotando" de forma rara */
+  box-shadow: 0 4px 15px rgba(58, 123, 213, 0.4); /* Sombra para resaltar */
+}
+
+.tab-content {
+  display: none;
+  padding-top: 20px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* FORM STYLES */
+h3 {
+  color: #34495e;
+  margin-bottom: 20px;
+  font-size: 22px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+h4 {
+  color: #34495e;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Estilo para cuando un campo de formulario está seleccionado (en foco) */
+.form-control:focus {
+ outline: none;
+ border-color: #2a5298;
+ box-shadow: 0 0 8px rgba(42, 82, 152, 0.4);
+}
+
+/* Estilo para cuando el botón GUARDAR */
+.btn-primary:focus {
+  outline: none;
+  background-color: #326abc;
+  box-shadow: 0 0 8px rgba(58, 123, 213, 0.4);
+}
+
+/* Estilo de foco para el botón de Cerrar Sesión */
+.logout-btn:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(231, 76, 60, 0.6);
+}
+
+/* Estilo de foco botón "Volver a Inventarios" */
+#productView > .btn-danger:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(231, 76, 60, 0.6);/
+}
+
+
+
+.password-strength {
+  height: 5px;
+  background: #eee;
+  border-radius: 3px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.password-strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.password-requirements {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.password-requirements ul {
+  padding-left: 20px;
+}
+
+.password-requirements li {
+  margin-bottom: 5px;
+}
+
+.password-requirements li.valid {
+  color: #28a745;
+  text-decoration: line-through;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: #2a5298;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #1e3c72;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+}
+
+.btn-info {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-info:hover {
+  background-color: #138496;
+  transform: translateY(-2px);
+}
+
+.btn-export {
+  background-color: #28a745;
+  color: white;
+  margin-top: 15px;
+}
+
+.btn-export:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.product-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* TABLE STYLES */
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.7); /* Fondo semi-transparente para tablas */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra sutil para la tabla */
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f2f2f2;
+  color: #34495e;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+td .action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+td .action-buttons .btn {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .login-container, .panel {
+    padding: 25px;
+  }
+
+  .login-container h2, .panel-title {
+    font-size: 24px;
+  }
+
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+/* Para centrar la tabla */
+#usuariosTable {
+  width: 100%;
+  margin: 0 auto; /* Centra la tabla en su contenedor */
+}
+
+#usuariosTable th, 
+#usuariosTable td {
+  text-align: center; /* Centra texto */
+  padding: 12px 8px; /* Ajusta espacio interno */
+}
+
+#usuariosTable .action-buttons {
+  display: flex;
+  justify-content: center; /* Centra botones horizontalmente */
+  gap: 8px; /* Espacio entre botones */
+  flex-wrap: wrap; /* Para móviles */
+}
+
+/* Estilos para el toggle de contraseña */
+.input-group {
+  position: relative;
+  width: 100%;
+  max-width: 320px;  /* Ancho máximo para no estirarse */
+  margin: 0 auto 15px auto; /* ← Centrado + margen abajo */
+}
+
+.icon.eye-icon {
+  width: 20px;               /* Ajusta a tu gusto: 20px, 24px, etc. */
+  height: 20px;
+  opacity: 0.6;              /* Más suave */
+  transition: opacity 0.2s ease;  /* Suavidad al pasar el mouse */
+  cursor: pointer;
+}
+
+.icon.eye-icon:hover {
+  opacity: 1;                /* Se ve más fuerte al pasar el mouse */
+}
+
+.hidden {
+  display: none;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 23px;    
+  top: 43%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* Efercto de Cargando */
+.login-loading.wave {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+
+.wave-dot {
+  width: 8px;
+  height: 8px;
+  background: #3a7bd5; /* Color que combina con el botón */
+  border-radius: 50%;
+  animation: wave 1.2s infinite ease-in-out;
+}
+
+.wave-dot:nth-child(1) { animation-delay: 0s; }
+.wave-dot:nth-child(2) { animation-delay: 0.2s; }
+.wave-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wave {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-10px); opacity: 1; }
+}
+
+.login-loading.wave {
+  right: 40px; /* Más a la izquierda para evitar el ojo */
+  top: 45%;   /* Ajuste vertical fino */
+}
+
+#adminInventariosTable th, 
+#adminInventariosTable td {
+  text-align: center; /* Centra el texto de los encabezados y celdas */
+  padding: 12px 8px; /* Ajusta el espacio interno si es necesario */
+}
+
+#adminInventariosTable .action-buttons {
+  display: flex;
+  justify-content: center; /* Centra los botones horizontalmente */
+  gap: 8px; /* Espacio entre botones */
+  flex-wrap: wrap; /* Para que se ajusten en pantallas pequeñas */
+}
+
+#inventariosTable th,
+#inventariosTable td {
+  text-align: center; /* Centra el texto */
+  padding: 12px 8px; /* Ajusta el espacio interno si es necesario */
+}
+
+#inventariosTable .action-buttons {
+  display: flex;
+  justify-content: center; /* Centra los botones horizontalmente */
+  gap: 8px; /* Espacio entre botones */
+  flex-wrap: wrap; /* Para que se ajusten en pantallas pequeñas */
+}
+
+/* Estilos para el botón de edición de nombre */
+.edit-name-btn {
+  background: none;
+  border: none;
+  color: #2a5298;
+  margin-left: 8px;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.edit-name-btn:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.1);
+}
+
+.edit-name-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Ajustes para la tabla de inventarios */
+#inventariosTable td:first-child {
+  display: flex;
+  align-items: center;
+}
+
+/* Estilo para el botón "Agregar Productos" */
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+/* Ajustes para la columna de fecha */
+#inventariosTable td:nth-child(3) {
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+/* Centrado de tablas */
+#inventariosTable th,
+#inventariosTable td,
+#productosTable th,
+#productosTable td,
+#adminInventariosTable th,
+#adminInventariosTable td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Ajuste específico para botones en celdas */
+#inventariosTable .action-buttons,
+#productosTable .action-buttons,
+#adminInventariosTable .action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Ajuste para el ícono de edición */
+#inventariosTable td:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estilo para el modal de edición rápida */
+#quickEditModal .modal-content {
+  max-width: 400px;
+  margin: 5% auto;
+}
+
+#editInventoryModal .modal-content {
+  max-width: 400px;
+  margin: 10% auto;
+  padding: 20px;
+}
+
+#editInventoryModal .modal-footer {
+  margin-top: 20px;
+  text-align: right;
+}
+
+#inventariosTable .btn.btn-danger {
+  background-color: #dc3545; /* Rojo */
+  color: white;
+  border-color: #dc3545;
+}
+
+#inventariosTable .btn.btn-danger:hover {
+  background-color: #c82333; /* Rojo más oscuro al pasar el mouse */
+  border-color: #bd2130;
+}
+
+/* Clase para el botón activo en el panel de usuario */
+.panel-button-active {
+  background-color: #5bc0de !important; /* Celeste */
+  border-color: #46b8da !important; /* Borde a juego */
+  color: white !important; /* Texto blanco para que contraste */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Efecto sutil */
+}
+
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.search-container input {
+  flex-grow: 1;
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+  }
+  
+  .search-container input,
+  .search-container button {
+    width: 100%;
+  }
+}
+
+/* Estilos para los encabezados de la tabla de productos (panel de usuario) */
+#productosTable thead th {
+  background-color: #494d4e; /* Un celeste vibrante. Puedes ajustarlo a tu gusto. */
+  color: white; /* Letra blanca para que resalte */
+  padding: 12px 15px; /* Espacio interno, se ve mejor */
+  text-align: center; /* ¡Importante! Mantiene el centrado que ya tenías */
+  border-bottom: 2px solid #ddd; /* Una línea sutil para separar */
+}
+
+/* Opcional: Estilo para las celdas del cuerpo de la tabla para un contraste sutil */
+#productosTable tbody td {
+  padding: 10px 15px; /* Ajusta el padding de las celdas de contenido */
+  text-align: center; /* Mantiene el centrado de los datos */
+  border-bottom: 1px solid #eee; /* Línea más ligera entre filas */
+}
+
+/* Opcional: Para filas alternas si quieres un toque extra (más ligero que los encabezados) */
+#productosTable tbody tr:nth-child(even) {
+  background-color: #f8f8f8; /* Un gris casi blanco para filas pares */
+}
+
+#productosTable tbody tr:hover {
+  background-color: #e9ecef; /* Un gris muy suave al pasar el mouse */
+}
+
+/* En style.css */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons .btn {
+  padding: 8px 12px;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-buttons .btn i {
+  margin: 0;
+  font-size: 14px;
+}
+
+.action-buttons .btn svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.action-buttons .btn {
+  padding: 8px;
+  min-width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Para el modal de editar producto */
+#editProductModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+#editProductModal .modal-content {
+  background: rgba(255, 255, 255, 0.6);
+  margin: -4.5% auto;
+  padding: 30px;
+  border-radius: 24px;
+  border-top: 2px solid rgba(255, 255, 255, 0.5);
+  border-left: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    inset 0 -2px 10px rgba(255, 255, 255, 0.3);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Efecto de reflejo líquido */
+#editProductModal .modal-content::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  transform: rotate(30deg);
+  animation: shine 6s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* Asegura que el modal sea visible en pantallas pequeñas */
+@media (max-width: 600px) {
+  #editProductModal .modal-content {
+    margin: 20px auto;
+    width: 95%;
+  }
+}
+
+/* Nuevos estilos para la tabla editable */
+#productosTable .editable {
+  cursor: pointer;
+  position: relative;
+}
+
+#productosTable .editable:hover {
+  background-color: #f0f8ff;
+}
+
+#productosTable .edit-mode {
+  width: 80%;
+  padding: 4px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+#productosTable tfoot {
+  font-weight: bold;
+  background-color: #f8f9fa;
+}
+
+#productosTable .summary-row td {
+  padding: 10px;
+  border-top: 2px solid #dee2e6;
+}
+
+.value-cell {
+  font-weight: bold;
+  color: #2a5298;
+}
+
+.product-name-bold {
+  font-weight: bold;
+}

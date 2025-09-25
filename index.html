@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventarios S.A</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="editInventoryModal" class="modal"></div>
+  <div class="notification-container" id="notificationContainer"></div>
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="UI.cancelConfirm()">&times;</span>
+      <h2>Confirmar Acción</h2>
+      <p id="confirmModalContent"></p>
+      <div class="modal-buttons">
+        <button class="btn btn-danger" onclick="UI.confirmAction()">Confirmar</button>
+        <button class="btn btn-secondary" onclick="UI.cancelConfirm()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="passwordManagementModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Restablecer Contraseña</h2>
+        <button class="close-btn" onclick="UI.cerrarModal('passwordManagementModal')">✗</button>
+      </div>
+      <div class="form-group">
+        <label for="selectedUserForPass">Usuario</label>
+        <input type="text" id="selectedUserForPass" class="form-control" readonly>
+      </div>
+      <div class="form-group">
+        <label for="newPasswordForUser">Nueva Contraseña</label>
+        <input type="password" id="newPasswordForUser" placeholder="Ingrese nueva contraseña" class="form-control" oninput="Utils.checkPasswordStrength('newPasswordForUser', 'passwordStrengthBarForManagement', 'reqLengthForManagement', 'reqUpperForManagement', 'reqNumberForManagement', 'reqSpecialForManagement')">
+        <div class="password-strength">
+          <div class="password-strength-bar" id="passwordStrengthBarForManagement"></div>
+        </div>
+        <div class="password-requirements">
+          <p>La contraseña debe contener:</p>
+          <ul>
+            <li id="reqLengthForManagement">Mínimo 8 caracteres</li>
+            <li id="reqUpperForManagement">Al menos una mayúscula</li>
+            <li id="reqNumberForManagement">Al menos un número</li>
+            <li id="reqSpecialForManagement">Al menos un carácter especial</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="Auth.resetUserPassword()">Establecer Contraseña</button>
+    </div>
+  </div>
+
+<div class="login-container" id="loginContainer">
+  <div class="login-header">
+    <img src="logo.png" alt="Logo" class="login-logo">
+    <h2>Iniciar Sesión</h2>
+    <p>Bienvenido</p>
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-user"></i>
+    <input type="text" id="username" placeholder="Usuario" autocomplete="username">
+  </div>
+
+<div class="input-group">
+  <i class="fas fa-lock"></i>
+  <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password">
+<span class="password-toggle" onclick="Utils.togglePasswordVisibility('password', 'eyeOpen', 'eyeClosed')">
+  <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="icon eye-icon hidden" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+  <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="icon eye-icon" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19.5C7 19.5 2.73 16.39 1 12a10.94 10.94 0 0 1 5.17-5.94" />
+    <path d="M9.88 9.88a3 3 0 0 0 4.24 4.24" />
+    <path d="M12 5.5c1.71 0 3.3.46 4.68 1.26" />
+    <line x1="2" y1="2" x2="22" y2="22" />
+  </svg>
+</span>
+<div class="login-loading wave" id="loginSpinner" style="display: none;">
+  <span class="wave-dot"></span>
+  <span class="wave-dot"></span>
+  <span class="wave-dot"></span>
+</div>
+</div>
+
+  <button class="login-btn" onclick="Auth.login()">
+    <span class="btn-text">Ingresar</span>
+    <i class="fas fa-arrow-right"></i>
+  </button>
+
+  <div class="error-message" id="errorMessage"></div>
+</div>
+
+  <div class="panel" id="adminPanel" style="display: none;">
+    <div class="panel-header">
+      <h1 class="panel-title">Panel de Administrador</h1>
+      <button class="logout-btn" onclick="Auth.logout()">Cerrar Sesión</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="UI.showTab('manageUsers')">Gestionar Usuarios</button>
+      <button class="tab-btn" onclick="UI.showTab('manageInventoriesAdmin')">Gestionar Inventarios</button>
+    </div>
+
+    <div id="manageUsers" class="tab-content active">
+      <h3>Crear Nuevo Usuario</h3>
+      <div class="form-grid">
+        <input type="text" id="newUsername" placeholder="Nombre de Usuario" class="form-control">
+        <input type="password" id="newPassword" placeholder="Contraseña" class="form-control" oninput="Utils.checkPasswordStrength('newPassword', 'passwordStrengthBar', 'reqLength', 'reqUpper', 'reqNumber', 'reqSpecial')">
+        <select id="newUserRole" class="form-control">
+          <option value="user">Usuario Estándar</option>
+          <option value="admin">Administrador</option>
+        </select>
+        <button class="btn btn-primary" onclick="Auth.agregarUsuario()">Agregar Usuario</button>
+      </div>
+      <div class="password-strength">
+        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+      </div>
+      <div class="password-requirements">
+        <p>La contraseña debe contener:</p>
+        <ul>
+          <li id="reqLength">Mínimo 8 caracteres</li>
+          <li id="reqUpper">Al menos una mayúscula</li>
+          <li id="reqNumber">Al menos un número</li>
+          <li id="reqSpecial">Al menos un carácter especial</li>
+        </ul>
+      </div>
+
+      <h3>Lista de Usuarios</h3>
+      <div class="table-container">
+        <table id="usuariosTable">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Rol</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="manageInventoriesAdmin" class="tab-content">
+      <h3>Inventarios del Sistema</h3>
+      <input type="text" id="searchInventoryAdmin" placeholder="Buscar inventario por nombre o propietario..." class="form-control" onkeyup="UI.renderAdminInventariosTable()">
+      <div class="table-container">
+        <table id="adminInventariosTable">
+          <thead>
+            <tr>
+              <th>Nombre del Inventario</th>
+              <th>Propietario</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="adminProductView" style="display: none;">
+    <h3 id="adminProductViewTitle"></h3>
+    <button class="btn btn-danger" onclick="UI.hideAdminProductView()">Volver a Inventarios</button>
+    <div id="adminProductsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="userPanel" style="display: none;">
+    <div class="panel-header">
+      <h1 class="panel-title">Bienvenido, <span id="usernameDisplay"></span></h1>
+      <button class="logout-btn" onclick="Auth.logout()">Cerrar Sesión</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="UI.showTab('myInventories')">Mis Inventarios</button>
+      <button class="tab-btn" onclick="UI.showTab('profile')">CONFIGURACIÓN</button>
+    </div>
+
+    <div id="myInventories" class="tab-content active">
+      <h3>Crear Nuevo Inventario</h3>
+      <div class="form-grid">
+        <input type="text" id="inventoryName" placeholder="Nombre del Inventario" class="form-control">
+        <button class="btn btn-primary" onclick="UI.saveInventario()">Guardar Inventario</button>
+      </div>
+
+      <h3>Mis Inventarios</h3>
+      <div class="search-container" style="display: flex; margin-bottom: 15px;">
+  <input type="text" id="searchInventoryUser" placeholder="Buscar inventario por nombre..."
+         class="form-control" onkeyup="UI.renderInventariosTable()"
+         style="flex-grow: 1; margin-right: 10px;">
+  </button>
+</div>
+      <div class="table-container">
+        <table id="inventariosTable">
+          <thead>
+            <tr>
+              <th>Nombre del Inventario</th>
+              <th>Acciones</th>
+              <th>Fecha de Creación</th>
+            </tr>
+          </thead>
+          <tbody>
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="profile" class="tab-content">
+      <h3>Cambiar Contraseña</h3>
+      <div class="form-group">
+        <label for="oldPassword">Contraseña Antigua</label>
+        <input type="password" id="oldPassword" placeholder="Ingrese su contraseña antigua" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="newPasswordProfile">Nueva Contraseña</label>
+        <input type="password" id="newPasswordProfile" placeholder="Ingrese su nueva contraseña" class="form-control" oninput="Utils.checkPasswordStrength('newPasswordProfile', 'passwordStrengthBarProfile', 'reqLengthProfile', 'reqUpperProfile', 'reqNumberProfile', 'reqSpecialProfile')">
+        <div class="password-strength">
+          <div class="password-strength-bar" id="passwordStrengthBarProfile"></div>
+        </div>
+        <div class="password-requirements">
+          <p>La contraseña debe contener:</p>
+          <ul>
+            <li id="reqLengthProfile">Mínimo 8 caracteres</li>
+            <li id="reqUpperProfile">Al menos una mayúscula</li>
+            <li id="reqNumberProfile">Al menos un número</li>
+            <li id="reqSpecialProfile">Al menos un carácter especial</li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="Auth.changePassword()">Cambiar Contraseña</button>
+    </div>
+
+    <div id="productView" style="display: none;">
+      <h3 id="productViewTitle"></h3>
+      <button class="btn btn-danger" onclick="UI.showTab('myInventories'); UI.hideProductView()">Volver a Inventarios</button>
+
+      <h4>Agregar/Editar Producto</h4>
+      <div class="form-grid">
+      <input type="text" id="productName" placeholder="Nombre del Producto" class="form-control">
+      <input type="number" id="productPriceCompra" placeholder="Precio Unidad" class="form-control" step="0.01">
+      <input type="number" id="productPriceVenta" placeholder="Precio Venta" class="form-control" step="0.01">
+      <input type="number" id="productStock" placeholder="Cantidad" class="form-control">
+      <button class="btn btn-primary" onclick="UI.saveProducto()">Guardar Producto</button>
+    </div>
+
+      <h4>Lista de Productos</h4>
+      <input type="text" id="searchProduct" placeholder="Buscar producto..." class="form-control" onkeyup="UI.renderProductosTable()">
+      <div class="product-actions">
+        <button class="btn btn-export" onclick="Utils.exportProductsToPDF()">📄 Exportar a PDF</button>
+        <button class="btn btn-export" onclick="Utils.exportProductsToExcel()">📊 Exportar a Excel</button>
+      </div>
+<div class="table-container">
+  <table id="productosTable">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Precio Compra</th>
+      <th>Precio Venta</th>
+      <th>Cantidad</th>
+      <th>Valor Compra</th>
+      <th>Valor Venta</th>
+      <th>Ganancia Total</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  <tfoot>
+    <tr class="summary-row">
+      <td colspan="3"><strong>TOTALES</strong></td>
+      <td></td>
+      <td id="totalValorCompra">Q0.00</td>
+      <td id="totalValorVenta">Q0.00</td>
+      <td id="totalGanancia">Q0.00</td>
+      <td></td>
+    </tr>
+  </tfoot>
+  </table>
+</div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <div id="editProductModal" class="modal"></div>
+</body>
+</html>
